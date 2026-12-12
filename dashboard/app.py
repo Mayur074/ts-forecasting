@@ -57,6 +57,12 @@ st.markdown("Baseline vs ML forecasting on financial time series with walk-forwa
 if run_btn:
     with st.spinner(f"Loading {ticker} data and engineering features..."):
         raw  = load_ticker(ticker, start=str(start))
+        if raw.attrs.get("synthetic"):
+            st.warning(
+                f"Live market data for {ticker} could not be downloaded, so this run uses "
+                "synthetic prices (geometric Brownian motion). Model comparisons are still valid, "
+                "but the price levels are not real."
+            )
         feat = engineer_features(raw)
 
     n_train = int(len(feat) * train_pct)

@@ -40,7 +40,9 @@ def load_ticker(ticker: str, start: str = START_DATE, end: str = END_DATE) -> pd
         return df
     except Exception as e:
         logger.warning(f"yfinance unavailable ({e}). Using synthetic data for {ticker}.")
-        return _synthetic_ohlcv(ticker, start, end)
+        df = _synthetic_ohlcv(ticker, start, end)
+        df.attrs["synthetic"] = True
+        return df
 
 
 def _synthetic_ohlcv(ticker: str, start: str, end: str) -> pd.DataFrame:
