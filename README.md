@@ -1,5 +1,7 @@
 # 📈 Time Series Forecasting Dashboard
 
+**Live demo:** [mayur-ts-forecasting.streamlit.app](https://mayur-ts-forecasting.streamlit.app)
+
 End-to-end **time series forecasting pipeline** comparing ML models (XGBoost, LightGBM) against statistical baselines (ARIMA, Moving Average) on financial data, with walk-forward validation, feature importance, and an interactive Streamlit dashboard.
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue)
